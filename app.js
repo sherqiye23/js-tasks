@@ -1,4 +1,3 @@
-// 'use strict'
 //task 1
 // let userName = prompt("Adini yazginen");
 // let userSurname = prompt("Soyadini yazginen");
@@ -72,9 +71,9 @@ function OddEven(num) {
 
 // task 6
 function EnBoyuyuTap(a, b, c) {
-    if (a > b && a > c) {
+    if (a >= b && a >= c) {
         console.log(`${a} boyukdu`);
-    } else if (b > a && b > c) {
+    } else if (b >= a && b >= c) {
         console.log(`${b} boyukdu`);
     } else {
         console.log(`${c} boyukdu`);
@@ -85,6 +84,10 @@ function EnBoyuyuTap(a, b, c) {
 
 // task 7
 function TelebeBal(point) {
+    if (point < 0 || point > 100) {
+        console.log("Yanlis bal");
+        return;
+    }
     switch (true) {
         case point >= 91:
             console.log("A");
@@ -113,25 +116,32 @@ function TelebeBal(point) {
 // task 8
 function WeekDay(num) {
     switch (num) {
-        case '1' || 1:
+        case '1':
+        case 1:
             console.log("bazar ertesi");
             break;
-        case '2' || 2:
+        case '2':
+        case 2:
             console.log("cersenbe axsami");
             break;
-        case '3' || 3:
+        case '3':
+        case 3:
             console.log("cersenbe");
             break;
-        case '4' || 4:
+        case '4':
+        case 4:
             console.log("cume axsami");
             break;
-        case '5' || 5:
+        case '5':
+        case 5:
             console.log("cume");
             break;
-        case '6' || 6:
+        case '6':
+        case 6:
             console.log("senbe");
             break;
-        case '7' || 7:
+        case '7':
+        case 7:
             console.log("bazar");
             break;
         default:
@@ -140,61 +150,158 @@ function WeekDay(num) {
 }
 
 // task 9
-// for (let index = 0; index <= 100; index++) {
-//     if (index % 2 == 0) {
-//        console.log(index);
-//     }
-// }
+function cutEdedleriGoster() {
+    for (let i = 1; i <= 100; i++) {
+        if (i % 2 == 0) {
+            console.log(i);
+        }
+    }
+}
+// cutEdedleriGoster();
 
 // task 10
-// let sum = 0;
-// for (let index = 0; index <= 100; index++) {
-//     sum += index
-// }
-// console.log(sum);
+function cemHesabla() {
+    let sum = 0;
+    for (let i = 1; i <= 100; i++) {
+        sum += i;
+    }
+    return sum;
+}
+
+// console.log(cemHesabla()); 
 
 // task 11
-// let hasil = 1;
-// function FaktorialHesabla(num) {
-//     for (let index = 1; index <= num; index++) {
-//         hasil*=index;
-//     }
-//     console.log(hasil);
-// }
+function FaktorialHesabla(num) {
+let hasil = 1;
+    for (let index = 1; index <= num; index++) {
+        hasil*=index;
+    }
+    console.log(hasil);
+}
 // FaktorialHesabla(9)
 
 
 // task 12
-// let res = 0;
-// function Sadedirmi(num) {
-//     for (let index = 1; index <= num/2 ; index++) {
-//         if (num % index == 0) {
-//             res+=1
-//         }
-//     }
-//     if (res > 1) console.log("Sade doul");
-//     else console.log("Sadedi");
-// }
-// Sadedirmi(13)
+function Sadedirmi(num) {
+    let res = 0;
+    if (num < 2 || !Number.isInteger(num)) {
+        console.log("Sade deyil");
+        return;
+    }
+    for (let i = 1; i <= num / 2; i++) {
+        if (num % i == 0) {
+            res++;
+        }
+    }
+    if (res > 1) console.log("Sade deyil");
+    else console.log("Sadedi");
+}
 
 // task 13
-// for (let i = 2; i < 10; i++) {
-//     for (let j = 2; j < 10; j++) {
-//         console.log(`${i} * ${j} = ${i*j}`);
-//     }
-// }
+// defter arxasinda 2den 9a qeder olur deye bele yazdim
+function vurmaCedveli() {
+    for (let i = 2; i < 10; i++) {
+        for (let j = 2; j < 10; j++) {
+            console.log(`${i} * ${j} = ${i * j}`);
+        }
+    }
+}
+// vurmaCedveli();
 
 // task 14
-// let arr = [5, 3, 89, 34]
-// let min = arr[0];
-// let max = arr[0];
-// for (let i = 0; i < arr.length; i++) {
-//     if (min > arr[i]) min = arr[i];
-//     if (max < arr[i]) max = arr[i];
-// }
-// console.log(min, max);
+function minMaxTap(arr) {
+    let min = arr[0];
+    let max = arr[0];
+    for (let i = 1; i < arr.length; i++) {
+        if (min > arr[i]) min = arr[i];
+        if (max < arr[i]) max = arr[i];
+    }
+    return [min, max];
+}
+// console.log(minMaxTap([5, 3, 89, 34]));
 
 
+// task 15
+function edediOrta(arr) {
+    let sum = 0;
+    let count = arr.length;
+    for (let i = 0; i < arr.length; i++) {
+        sum += arr[i];
+    }
+    return sum / count;
+}
+
+// console.log(edediOrta([1, 4, 6, 23, 4]));
+
+// task 16
+function tekrarlananElementler(arr) {
+    let newArr = [];
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            if (arr[i] == arr[j] && !newArr.includes(arr[i])) {
+                newArr.push(arr[i]);
+            }
+        }
+    }
+    console.log(newArr);
+}
+// tekrarlananElementler([1, 2, 2, 3, 3, 3, 5]);
 
 
+// task 17
+function menfiEdedler(arr) {
+    let newArr = [];
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] < 0) {
+            newArr.push(arr[i])
+        }
+    }
+    console.log(newArr)
+}
+// menfiEdedler([-1, 2, 2, -3, 3, 3, 5]);
 
+// task 18
+function customReverse(arr) {
+    let newArr = [];
+    for (let i = arr.length-1; i >= 0; i--) {
+        newArr[arr.length-1-i] = arr[i]
+    }
+    console.log(newArr)
+}
+
+// task 19
+function sum(a, b) {
+    return a+b
+}
+// console.log(sum(1,6));
+
+// task 20
+function saitSayi(word) {
+    let saitler = 'aıoueəiöüAIOUEƏİÖÜ';
+    let count = 0
+    for (let i = 0; i < word.length; i++) {
+        if (saitler.includes(arr[i])) {
+            count++;
+        }
+    }
+    return count;
+}
+
+// task 21
+function polindromdurmu(word) {
+    let newWord = '';
+    for (let i = word.length - 1; i >= 0; i--) {
+        newWord += word[i];
+    }
+    if (newWord == word) console.log('he polindromdu');
+    else console.log('yox deyil');
+}
+
+// task 22
+function cutEdedler(arr) {
+    let newArr = [];
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] % 2 == 0) newArr.push(arr[i])
+    }
+    return newArr;
+}
